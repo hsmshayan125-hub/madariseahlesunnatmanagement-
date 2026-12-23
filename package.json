@@ -1,0 +1,2 @@
+{ "name": "madarsa-app", "version": "1.0.0", "private": true, "main": "server.js",
+  "scripts": { "start": "node server.js" }, "dependencies": { "nodemailer": "10.6.2" }, "engines": { "node": ">=22.13" } }
