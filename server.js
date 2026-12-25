@@ -62,6 +62,8 @@ http.createServer(async (req, res) => {
     const authed = !!sid && sessions.has(sid);
     const hasPass = !!env.APP_PASSWORD || !!user();
     const local = !env.RENDER && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
+    if (url === '/qari' || url === '/nazim') return send(res, 303, '', 'text/plain', { Location: '/',
+      'Set-Cookie': url === '/qari' ? 'only=qari; Max-Age=31536000; SameSite=Lax; Path=/' : 'only=; Max-Age=0; Path=/' });
     if (url === '/login' && req.method === 'POST') {
       if (Date.now() < lockUntil) return send(res, 429, 'Zyada ghalat koshishein. Ek minute baad try karein.', 'text/plain');
       const pass = new URLSearchParams(await read(req, 2000)).get('password') || '';
